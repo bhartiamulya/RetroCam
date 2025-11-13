@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroCam — The Vintage Viewfinder</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">RetroCam</h1>
+            <div class="rec-indicator">
+                <span class="rec-dot"></span>
+                <span class="rec-text">REC</span>
+            </div>
+        </header>
+
+        <div class="camera-container">
+           
+            <video id="webcam" autoplay playsinline></video>
+        
+            <canvas id="canvas"></canvas>
+        
+            <canvas id="arCanvas"></canvas>
+            
+            <div id="sparkleContainer" class="sparkle-container"></div>
+            
+            <div id="fortuneText" class="fortune-text">Tap to Reveal Your Fortune</div>
+            
+            <div class="camera-frame">
+                <div class="frame-corner top-left"></div>
+                <div class="frame-corner top-right"></div>
+                <div class="frame-corner bottom-left"></div>
+                <div class="frame-corner bottom-right"></div>
+                
+                <div class="viewfinder-lines">
+                    <div class="h-line"></div>
+                    <div class="h-line"></div>
+                    <div class="v-line"></div>
+                    <div class="v-line"></div>
+                </div>
+            </div>
+
+           
+            <div class="timestamp" id="timestamp">NOV 10 1999  12:00:00 PM</div>
+
+            
+            <div class="film-scratches"></div>
+        </div>
+
+        <div class="ar-filter-panel" id="arFilterPanel">
+            <div class="filter-panel-header">
+                <h3>AR Filters</h3>
+                <button class="btn-panel-close" id="closeFilterPanel">×</button>
+            </div>
+            <div class="filter-options">
+                <button class="filter-option" data-filter="none">
+                    <span class="filter-icon">🚫</span>
+                    <span class="filter-name">None</span>
+                </button>
+                <button class="filter-option" data-filter="dog">
+                    <span class="filter-icon">🐶</span>
+                    <span class="filter-name">Dog</span>
+                </button>
+                <button class="filter-option" data-filter="glasses">
+                    <span class="filter-icon">🕶️</span>
+                    <span class="filter-name">Glasses</span>
+                </button>
+                <button class="filter-option" data-filter="halo">
+                    <span class="filter-icon">😇</span>
+                    <span class="filter-name">Halo</span>
+                </button>
+                <button class="filter-option" data-filter="sparkles">
+                    <span class="filter-icon">✨</span>
+                    <span class="filter-name">Sparkles</span>
+                </button>
+                <button class="filter-option" data-filter="fortune">
+                    <span class="filter-icon">🔮</span>
+                    <span class="filter-name">Fortune</span>
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="controls">
+            <button class="btn btn-switch" id="switchCamera" title="Switch Camera">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 3l4 4-4 4"/>
+                    <path d="M3 11v6a2 2 0 0 0 2 2h14"/>
+                    <path d="M7 21l-4-4 4-4"/>
+                    <path d="M21 13V7a2 2 0 0 0-2-2H5"/>
+                </svg>
+            </button>
+            
+            <button class="btn btn-shutter" id="captureBtn">
+                <div class="shutter-ring">
+                    <div class="shutter-inner"></div>
+                </div>
+                <span class="btn-label">Press Shutter</span>
+            </button>
+
+            <button class="btn btn-filter" id="filterToggle" title="Toggle Vintage Filters">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1v6m0 6v6m-9-9h6m6 0h6"/>
+                </svg>
+            </button>
+
+            <button class="btn btn-ar-filter" id="arFilterBtn" title="AR Filters">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="8" cy="10" r="1.5" fill="currentColor"/>
+                    <circle cx="16" cy="10" r="1.5" fill="currentColor"/>
+                    <path d="M8 15c1 1 3 2 4 2s3-1 4-2"/>
+                </svg>
+            </button>
+        </div>
+
+       
+        <div class="snapshot-preview" id="snapshotPreview">
+            <div class="polaroid">
+                <img id="snapshotImg" src="" alt="Snapshot">
+                <div class="polaroid-label">RetroCam Snapshot</div>
+            </div>
+            <button class="btn-close" id="closePreview">×</button>
+        </div>
+
+       
+        <div class="message" id="message">
+            <p>Initializing camera...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
